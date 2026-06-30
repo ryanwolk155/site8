@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SJ REPRESENTACOES</title>
+  <meta name="og:title" content="SJ REPRESENTACOES" />
+  <meta name="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SJ REPRESENTACOES" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #1a56a0;
+      --brand-dark: #0f3872;
+      --accent: #f4a200;
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --text: #1a1a2e;
+      --muted: #5a6373;
+      --border: #dde3ee;
+      --radius: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--brand-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--brand-dark);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 60%, #2576c9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 24px 64px;
+    }
+
+    .hero-inner { max-width: 760px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 5px 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-inner h1 {
+      color: #fff;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero-inner p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1.08rem;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-size: 0.97rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--brand-dark);
+    }
+
+    .btn-primary:hover {
+      background: #f8b800;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(244,162,0,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* SOBRE */
+    #sobre { background: var(--surface); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sobre-text p { color: var(--muted); margin-bottom: 16px; line-height: 1.75; }
+
+    .sobre-info {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-label { color: var(--muted); font-weight: 500; }
+    .info-value { color: var(--text); font-weight: 600; text-align: right; }
+
+    /* SERVIÇOS */
+    #servicos { background: var(--bg); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(26,86,160,0.1);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--brand), #2576c9);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p { font-size: 0.91rem; color: var(--muted); line-height: 1.65; }
+
+    .missao-box {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%);
+      border-radius: 16px;
+      padding: 48px 40px;
+      color: #fff;
+      margin-top: 48px;
+    }
+
+    .missao-box h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--accent);
+    }
+
+    .missao-box p { color: rgba(255,255,255,0.87); line-height: 1.75; margin-bottom: 12px; }
+
+    /* DADOS OFICIAIS */
+    #dados { background: var(--surface); }
+
+    .dados-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+
+    .dados-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dados-table tr:last-child td { border-bottom: none; }
+
+    .dados-table td:first-child { color: var(--muted); font-weight: 600; width: 40%; }
+    .dados-table td:last-child { color: var(--text); font-weight: 500; }
+    .dados-table tr:nth-child(even) { background: var(--bg); }
+
+    .badge-active {
+      background: #e6f9ee;
+      color: #1a7a3f;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* CONTATO */
+    #contato { background: var(--bg); }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contato-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .contato-icon {
+      width: 44px; height: 44px;
+      background: var(--brand);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contato-item-text strong { display: block; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .contato-item-text span { color: var(--muted); font-size: 0.93rem; }
+
+    .contato-ctas { display: flex; flex-direction: column; gap: 14px; }
+
+    .btn-wpp { background: #25d366; color: #fff; }
+    .btn-wpp:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-brand:hover { background: var(--brand-dark); }
+
+    /* FOOTER */
+    footer {
+      background: var(--brand-dark);
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      padding: 32px 24px 20px;
+      font-size: 0.85rem;
+      line-height: 1.75;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .footer-top { margin-bottom: 16px; color: #fff; font-weight: 600; font-size: 1rem; }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      transition: background 0.2s;
+    }
+
+    .back-top:hover { background: rgba(255,255,255,0.2); }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 40px 36px;
+      position: relative;
+    }
+
+    .modal h2 { font-size: 1.3rem; font-weight: 800; color: var(--text); margin-bottom: 20px; }
+    .modal h3 { font-size: 1rem; font-weight: 700; color: var(--brand); margin: 18px 0 6px; }
+    .modal p, .modal li { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 6px; }
+    .modal ul { padding-left: 18px; }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      .sobre-grid, .contato-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 16px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.8rem; }
+      .missao-box { padding: 32px 24px; }
+      .modal { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">S</div>
+    <span>SJ REPRESENTACOES</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#dados">Dados oficiais</a></li>
+    <li><a href="https://wa.me/46969481993?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Promoção de Vendas &amp; Marketing Direto</span>
+    <h1>SJ REPRESENTACOES</h1>
+    <p>
+      A missão da SJ Representacoes é atuar com excelência em promoção de vendas e marketing direto, oferecendo soluções confiáveis, atendimento responsável e estratégias bem estruturadas para clientes e parceiros em Barra do Garças/MT e região.
+    </p>
+    <div class="hero-btns">
+      <a href="#servicos" class="btn btn-primary">Ver serviços</a>
+      <a href="https://wa.me/46969481993?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="btn btn-outline" target="_blank">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <span class="section-label">Quem somos</span>
+    <h2 class="section-title">QUEM SOMOS?</h2>
+    <div class="sobre-grid">
+      <div class="sobre-text">
+        <p>A SJ Representacoes, registrada sob o CNPJ 26.086.089/0001-44 e com início de atividades em 01/09/2016, está localizada em Barra do Garças/MT.</p>
+        <p>A Jl Promocoes de Venda LTDA atua no segmento de promoção de vendas e marketing direto. É uma empresa de porte Micro Empresa, constituída como Sociedade Empresária Limitada.</p>
+        <p>Nosso trabalho é conduzido com responsabilidade, clareza e atenção às necessidades de cada cliente. Buscamos unir experiência, organização e atendimento próximo para entregar soluções coerentes com a realidade de cada projeto.</p>
+        <p>Endereço cadastral: Avenida Perimetral, 0, Quadra 250 Lote 13 — Jardim Nova Barra, Barra do Garças/MT, CEP 78600-000.</p>
+        <p>Na SJ Representacoes, valorizamos relações transparentes, comunicação objetiva e compromisso com resultados consistentes.</p>
+
+        <h3 style="font-size:1rem;font-weight:700;color:var(--text);margin:24px 0 12px;">O que fazemos</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li style="color:var(--muted);font-size:0.93rem;">✔ SJ Representacoes</li>
+          <li style="color:var(--muted);font-size:0.93rem;">✔ Atendimento profissional</li>
+          <li style="color:var(--muted);font-size:0.93rem;">✔ Qualidade e confiança</li>
+          <li style="color:var(--muted);font-size:0.93rem;">✔ Suporte e agilidade</li>
+        </ul>
+      </div>
+
+      <div class="sobre-info">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;">Contato</h3>
+        <div class="info-row">
+          <span class="info-label">☎ Telefone</span>
+          <span class="info-value">(46) 96948-1993</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">@ E-mail</span>
+          <span class="info-value" style="font-size:0.82rem;">contato@sjrepresentacoes.com</span>
+        </div>
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+          <a href="https://wa.me/46969481993?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" class="btn btn-wpp" style="justify-content:center;">→ Chamar no WhatsApp</a>
+          <a href="https://instagram.com" target="_blank" class="btn" style="justify-content:center;background:transparent;border:2px solid var(--border);color:var(--text);">◎ Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <span class="section-label">O que oferecemos</span>
+    <h2 class="section-title">Nossos Serviços</h2>
+    <p class="section-sub">Atuamos com foco em promoção de vendas e marketing direto, entregando resultados concretos para nossos clientes.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📢</div>
+        <h3>Promoção de Vendas</h3>
+        <p>Estratégias e ações promocionais para impulsionar suas vendas, aumentar a visibilidade de produtos e engajar o público-alvo.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📬</div>
+        <h3>Marketing Direto</h3>
+        <p>Comunicação direta e personalizada com o cliente, utilizando canais eficientes para gerar resultados mensuráveis e relacionamento duradouro.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Atendimento Profissional</h3>
+        <p>Equipe dedicada e comprometida com a satisfação do cliente, garantindo agilidade e qualidade em cada interação.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Representação Comercial</h3>
+        <p>Atuação como representante comercial com foco em resultados, construindo pontes entre fornecedores e clientes de forma eficiente.</p>
+      </div>
+    </div>
+
+    <div class="missao-box">
+      <h3>Nossa missão</h3>
+      <p>A missão da SJ Representacoes é atuar com excelência em promoção de vendas e marketing direto, oferecendo soluções confiáveis, atendimento responsável e processos bem estruturados para clientes e parceiros em Barra do Garças/MT e região.</p>
+      <p>Nosso compromisso é transformar conhecimento técnico, organização e proximidade no atendimento em resultados consistentes, sempre com foco em qualidade, transparência e crescimento sustentável.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DADOS OFICIAIS -->
+<section id="dados">
+  <div class="container">
+    <span class="section-label">Registro na Receita Federal</span>
+    <h2 class="section-title">Dados oficiais</h2>
+    <p class="section-sub">Informações públicas de registro empresarial conforme cadastro na Receita Federal do Brasil.</p>
+    <table class="dados-table">
+      <tbody>
+        <tr><td>Razão Social</td><td>Jl Promocoes de Venda LTDA</td></tr>
+        <tr><td>Nome Fantasia</td><td>SJ Representacoes</td></tr>
+        <tr><td>CNPJ</td><td>26.086.089/0001-44</td></tr>
+        <tr><td>Data de Abertura</td><td>01/09/2016</td></tr>
+        <tr><td>Situação Cadastral</td><td><span class="badge-active">ATIVA</span></td></tr>
+        <tr><td>Porte</td><td>Micro Empresa</td></tr>
+        <tr><td>Natureza Jurídica</td><td>Sociedade Empresária Limitada</td></tr>
+        <tr><td>Capital Social</td><td>R$ 10.000,00</td></tr>
+        <tr><td>Tipo</td><td>Matriz</td></tr>
+        <tr><td>Atividade Principal</td><td>73.19-0-02 — Promoção de vendas</td></tr>
+        <tr><td>Atividade Secundária</td><td>73.19-0-03 — Marketing direto</td></tr>
+        <tr><td>Endereço</td><td>Avenida Perimetral, 0, Quadra 250 Lote 13 — Jardim Nova Barra, Barra do Garças/MT</td></tr>
+        <tr><td>CEP</td><td>78600-000</td></tr>
+        <tr><td>Telefone</td><td>(46) 96948-1993</td></tr>
+        <tr><td>Opção MEI</td><td>Não</td></tr>
+        <tr><td>Opção Simples</td><td>Não</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <span class="section-label">Fale conosco</span>
+    <h2 class="section-title">Contato</h2>
+    <div class="contato-grid">
+      <div>
+        <div class="contato-item">
+          <div class="contato-icon">📞</div>
+          <div class="contato-item-text">
+            <strong>Telefone / WhatsApp</strong>
+            <span>(46) 96948-1993</span>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon">@</div>
+          <div class="contato-item-text">
+            <strong>E-mail</strong>
+            <span>contato@sjrepresentacoes.com</span>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon">📍</div>
+          <div class="contato-item-text">
+            <strong>Endereço</strong>
+            <span>Av. Perimetral, 0, Qd 250 Lt 13<br>Jardim Nova Barra — Barra do Garças/MT<br>CEP 78600-000</span>
+          </div>
+        </div>
+      </div>
+      <div class="contato-ctas">
+        <a href="https://wa.me/46969481993?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" class="btn btn-wpp" style="justify-content:center;padding:16px;">→ Chamar no WhatsApp</a>
+        <a href="https://instagram.com" target="_blank" class="btn btn-brand" style="justify-content:center;padding:16px;">◎ Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">SJ REPRESENTACOES</div>
+  <div>
+    SJ REPRESENTACOES &nbsp;|&nbsp; CNPJ: 26.086.089/0001-44 &nbsp;|&nbsp; Data de Abertura: 01/09/2016<br>
+    Porte: MICRO EMPRESA &nbsp;|&nbsp; Natureza Jurídica: Sociedade Empresária Limitada &nbsp;|&nbsp; Situação Cadastral: ATIVA<br>
+    Tipo: MATRIZ &nbsp;|&nbsp; Capital Social: R$ 10.000,00<br>
+    Endereço: Av. Perimetral, 0, Qd 250 Lt 13 — Jardim Nova Barra, Barra do Garças/MT, CEP 78600-000<br>
+    📞 (46) 96948-1993 &nbsp;|&nbsp; 📧 contato@sjrepresentacoes.com<br><br>
+    <a href="#" onclick="document.getElementById('privacy-modal').classList.add('open');return false;">Política de Privacidade</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    ©️ 2026 SJ REPRESENTACOES. Todos os direitos reservados.
+  </div>
+  <a href="#home" class="back-top">Voltar ao topo ↑</a>
+</footer>
+
+<!-- MODAL PRIVACIDADE -->
+<div class="modal-overlay" id="privacy-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('privacy-modal').classList.remove('open')">×</button>
+    <h2>Política de Privacidade</h2>
+    <p><strong>SJ REPRESENTACOES — JL PROMOCOES DE VENDA LTDA</strong><br>
+    CNPJ: 26.086.089/0001-44<br>
+    Endereço: Av. Perimetral, 0, Qd 250 Lt 13 — Jardim Nova Barra, Barra do Garças/MT, CEP 78600-000</p>
+
+    <h3>1. Finalidade</h3>
+    <p>Esta Política de Privacidade descreve como a SJ Representacoes coleta, utiliza, armazena e protege dados pessoais de clientes, parceiros, fornecedores e usuários que interagem conosco.</p>
+
+    <h3>2. Dados Coletados</h3>
+    <p>Coletamos apenas os dados necessários, incluindo:</p>
+    <ul>
+      <li>Nome, e-mail, telefone, dados profissionais e informações empresariais (CPF ou CNPJ);</li>
+      <li>Registros de comunicação, contratos, propostas e histórico de atendimento;</li>
+      <li>Dados de navegação (quando aplicável).</li>
+    </ul>
+
+    <h3>3. Uso dos Dados</h3>
+    <ul>
+      <li>Prestação e gestão dos serviços contratados;</li>
+      <li>Comunicação operacional, administrativa e contratual;</li>
+      <li>Cumprimento de obrigações legais e regulatórias;</li>
+      <li>Melhoria contínua dos serviços e processos internos.</li>
+    </ul>
+
+    <h3>4. Compartilhamento de Dados</h3>
+    <p>Não comercializamos dados pessoais. O compartilhamento ocorre apenas com parceiros essenciais ou quando exigido por lei.</p>
+
+    <h3>5. Direitos do Titular (LGPD)</h3>
+    <p>Nos termos da LGPD (Lei nº 13.709/2018), o titular pode solicitar confirmação, acesso, correção, anonimização, bloqueio ou eliminação dos dados.</p>
+
+    <h3>6. Contato</h3>
+    <p>📧 contato@sjrepresentacoes.com<br>📞 (46) 96948-1993</p>
+
+    <p style="margin-top:20px;font-size:0.82rem;color:var(--muted);">
+      ©️ 2026 SJ REPRESENTACOES. Todos os direitos reservados.
+    </p>
+  </div>
+</div>
+
+<script>
+  document.getElementById('privacy-modal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
